@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AYUSHA.exe — Raksha Bandhan</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050505;
+    color:white;
+    font-family:Arial, sans-serif;
+    overflow-x:hidden;
+}
+
+/* ================= TERMINAL ================= */
+
+#terminalScreen{
+    position:fixed;
+    inset:0;
+    background:#020202;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.terminal{
+    width:95%;
+    max-width:900px;
+    height:82vh;
+    background:#050505;
+    border:1px solid #00ff66;
+    box-shadow:0 0 35px rgba(0,255,100,.2);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.terminalTop{
+    height:45px;
+    display:flex;
+    align-items:center;
+    padding:0 15px;
+    border-bottom:1px solid #00ff66;
+    color:#00ff66;
+    font-size:13px;
+}
+
+.dots{
+    display:flex;
+    gap:6px;
+    margin-right:15px;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#00ff66;
+}
+
+.terminalBody{
+    padding:20px;
+    height:calc(100% - 45px);
+    overflow:hidden;
+    font-family:"Courier New",monospace;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.green{
+    color:#00ff66;
+}
+
+.red{
+    color:#ff3333;
+}
+
+.yellow{
+    color:#ffe600;
+}
+
+.blue{
+    color:#00eaff;
+}
+
+.pink{
+    color:#ff70d9;
+}
+
+.cursor{
+    display:inline-block;
+    width:8px;
+    height:17px;
+    background:#00ff66;
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0;}
+}
+
+/* ================= MAIN ================= */
+
+#main{
+    display:none;
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 20% 20%,#5c174e 0%,transparent 30%),
+        radial-gradient(circle at 80% 10%,#26165e 0%,transparent 30%),
+        linear-gradient(135deg,#120016,#090012,#16001c);
+    position:relative;
+    overflow:hidden;
+}
+
+/* floating particles */
+
+.particle{
+    position:fixed;
+    pointer-events:none;
+    animation:float linear forwards;
+    z-index:1;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) rotate(0);
+        opacity:0;
+    }
+    15%{opacity:1;}
+    to{
+        transform:translateY(-15vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px 15px;
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    width:95%;
+    max-width:850px;
+    padding:45px 25px;
+    border-radius:30px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 60px rgba(255,90,210,.18);
+    animation:cardIn 1.5s ease;
+}
+
+@keyframes cardIn{
+    from{
+        opacity:0;
+        transform:scale(.7) translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.rakhi{
+    font-size:70px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    50%{transform:translateY(-12px) rotate(4deg);}
+}
+
+.smallTitle{
+    color:#ff9eea;
+    letter-spacing:3px;
+    font-size:14px;
+    margin:15px 0;
+}
+
+h1{
+    font-size:clamp(42px,9vw,75px);
+    margin:10px 0;
+    background:linear-gradient(90deg,#ff8ddd,#fff,#b994ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.name{
+    font-size:clamp(24px,5vw,38px);
+    margin-bottom:15px;
+}
+
+.subtitle{
+    color:#ddd;
+    font-size:17px;
+}
+
+/* ================= TEASING ================= */
+
+.teaseSection{
+    padding:70px 15px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.sectionTitle{
+    font-size:35px;
+    margin-bottom:30px;
+}
+
+.teaseGrid{
+    width:95%;
+    max-width:900px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.tease{
+    padding:25px 15px;
+    border-radius:20px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.13);
+    transition:.3s;
+}
+
+.tease:hover{
+    transform:translateY(-8px) rotate(-1deg);
+    box-shadow:0 10px 30px rgba(255,100,220,.2);
+}
+
+.teaseEmoji{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.tease h3{
+    color:#ff9de9;
+    margin-bottom:8px;
+}
+
+.tease p{
+    color:#ccc;
+    font-size:14px;
+}
+
+/* ================= MESSAGE ================= */
+
+.messageSection{
+    padding:70px 15px;
+    position:relative;
+    z-index:2;
+}
+
+.messageBox{
+    max-width:800px;
+    width:95%;
+    margin:auto;
+    padding:40px 25px;
+    border-radius:25px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.15);
+    text-align:center;
+    line-height:1.9;
+    color:#eee;
+}
+
+.messageBox h2{
+    color:#ff9ce9;
+    margin-bottom:25px;
+    font-size:32px;
+}
+
+.highlight{
+    color:#ff9ce9;
+    font-weight:bold;
+}
+
+/* ================= SONGS ================= */
+
+.songSection{
+    padding:70px 15px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.songs{
+    max-width:800px;
+    width:95%;
+    margin:auto;
+    display:grid;
+    gap:15px;
+}
+
+.song{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    text-align:left;
+    padding:20px;
+    border-radius:18px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.13);
+    transition:.3s;
+}
+
+.song:hover{
+    transform:scale(1.02);
+    background:rgba(255,255,255,.11);
+}
+
+.musicIcon{
+    font-size:35px;
+}
+
+.songName{
+    color:#ff9de9;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.songDesc{
+    color:#bbb;
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* ================= FINAL ================= */
+
+.finalSection{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px 15px;
+    position:relative;
+    z-index:2;
+}
+
+.finalBox{
+    width:95%;
+    max-width:800px;
+    padding:50px 25px;
+    border-radius:30px;
+    background:linear-gradient(
+        145deg,
+        rgba(255,100,210,.15),
+        rgba(130,100,255,.12)
+    );
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 0 70px rgba(255,90,210,.2);
+}
+
+.finalBox h2{
+    font-size:clamp(32px,7vw,55px);
+    margin-bottom:20px;
+}
+
+.finalText{
+    font-size:18px;
+    line-height:1.8;
+    color:#eee;
+}
+
+.signature{
+    margin-top:35px;
+    padding-top:25px;
+    border-top:1px solid rgba(255,255,255,.2);
+}
+
+.signature small{
+    color:#bbb;
+}
+
+.signature h3{
+    margin-top:8px;
+    color:#ff9de9;
+    font-size:22px;
+}
+
+button{
+    margin-top:30px;
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#ff4fc8,#8b63ff);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px #ff4fc8;
+}
+
+.footer{
+    text-align:center;
+    padding:20px;
+    color:#777;
+    font-size:12px;
+    position:relative;
+    z-index:2;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    .terminalBody{
+        font-size:11px;
+        line-height:1.7;
+        padding:12px;
+    }
+
+    .terminal{
+        height:85vh;
+    }
+
+    .card{
+        padding:35px 18px;
+    }
+
+    .rakhi{
+        font-size:55px;
+    }
+
+    .messageBox{
+        padding:30px 18px;
+    }
+
+    .song{
+        gap:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     FAKE HACKING INTRO
+===================================================== -->
+
+<div id="terminalScreen">
+
+    <div class="terminal">
+
+        <div class="terminalTop">
+
+            <div class="dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            AYUSHA_SECURITY_TERMINAL.exe
+
+        </div>
+
+        <div class="terminalBody">
+
+            <div id="terminalOutput"></div>
+            <span class="cursor"></span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN PAGE
+===================================================== -->
+
+<div id="main">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="card">
+
+            <div class="rakhi">🪢🌸🪢</div>
+
+            <div class="smallTitle">
+                SPECIAL RAKSHA BANDHAN TRANSMISSION
+            </div>
+
+            <h1>Happy Raksha Bandhan</h1>
+
+            <div class="name">
+    Dear <b>Ayusha Basnet</b> ❤️
+</div>
+
+<div class="photo-container">
+    <img src="ayushabehen.jpg" alt="Ayusha Basnet" width="300" height="300">
+</div>
+
+<div class="subtitle">
+    The most annoying, cute and unforgettable sister ever. 😂
+</div>
+            <button onclick="scrollToSection('teasing')">
+                Enter Your Surprise 💝
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- TEASING -->
+
+    <section class="teaseSection" id="teasing">
+
+        <h2 class="sectionTitle">
+            ⚠️ AYUSHA.exe ANALYSIS ⚠️
+        </h2>
+
+        <div class="teaseGrid">
+
+            <div class="tease">
+                <div class="teaseEmoji">🐃</div>
+                <h3>Moti Behen</h3>
+                <p>System detected extra cuteness... and extra weight. 😂</p>
+            </div>
+
+            <div class="tease">
+                <div class="teaseEmoji">🐃</div>
+                <h3>Bhaisi</h3>
+                <p>Sometimes your attitude makes the whole village nervous. 😭</p>
+            </div>
+
+            <div class="tease">
+                <div class="teaseEmoji">🐼</div>
+                <h3>Cute Panda Behen</h3>
+                <p>Annoying level: 100%. Cuteness level: unfortunately also 100%. ❤️</p>
+            </div>
+
+            <div class="tease">
+                <div class="teaseEmoji">🥁</div>
+                <h3>Dholl</h3>
+                <p>Why do you make so much noise? 😂😂</p>
+            </div>
+
+            <div class="tease">
+                <div class="teaseEmoji">😈</div>
+                <h3>Miss Trouble</h3>
+                <p>If trouble had a face, it would probably look like you. 😭</p>
+            </div>
+
+            <div class="tease">
+                <div class="teaseEmoji">👑</div>
+                <h3>Drama Queen</h3>
+                <p>Oscar committee is still waiting for your nomination. 😂</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EMOTIONAL MESSAGE -->
+
+    <section class="messageSection">
+
+        <div class="messageBox">
+
+            <h2>Okay... Enough Teasing. 🥹❤️</h2>
+
+            <p>
+
+                Jokes apart, Ayusha...
+
+                <br><br>
+
+                I may call you <span class="highlight">Moti Behen,
+                Bhaisi, Dholl</span> and all those ridiculous names 😂,
+
+                but behind all the teasing, there is something
+                much more important.
+
+                <br><br>
+
+                I'm genuinely lucky to have a sister like you.
+
+                <br><br>
+
+                We might argue, annoy each other,
+                make fun of each other and sometimes
+                completely lose our patience 😂...
+
+                <br><br>
+
+                But no matter what happens,
+                <span class="highlight">you'll always be my sister,
+                and I'll always have your back.</span>
+
+                <br><br>
+
+                I hope you achieve everything you dream about,
+                stay happy, stay strong and never stop being
+                the crazy person you are.
+
+                <br><br>
+
+                And yes...
+
+                <br>
+
+                <span class="highlight">
+                I'll keep annoying you forever. 😌❤️
+                </span>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SONGS -->
+
+    <section class="songSection">
+
+        <h2 class="sectionTitle">
+            🎵 OFFICIAL AYUSHA PLAYLIST
+        </h2>
+
+        <div class="songs">
+
+            <div class="song">
+
+                <div class="musicIcon">🐃🎵</div>
+
+                <div>
+                    <div class="songName">
+                        Bhaisi Ladyo Hai Maya
+                    </div>
+
+                    <div class="songDesc">
+                        Recommended when Ayusha's Bhaisi mode is activated. 😂
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="song">
+
+                <div class="musicIcon">🐘🎵</div>
+
+                <div>
+                    <div class="songName">
+                        Para Bata Hatti Aayo
+                    </div>
+
+                    <div class="songDesc">
+                        Perfect background music whenever the Dholl enters the room. 😭😂
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="song">
+
+                <div class="musicIcon">❤️🎶</div>
+
+                <div>
+
+                    <div class="songName">
+                        Your Favorite Song ❤️
+                    </div>
+
+                    <div class="songDesc">
+                        Because every annoying sister deserves at least one
+                        peaceful song. 😂
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL -->
+
+    <section class="finalSection">
+
+        <div class="finalBox">
+
+            <div style="font-size:65px;">
+                🪢❤️🌸
+            </div>
+
+            <h2>
+                Happy Raksha Bandhan,
+                <br>
+                Ayusha! 🥰
+            </h2>
+
+            <div class="finalText">
+
+                May you always have reasons to smile,
+                people who genuinely care about you,
+                and the courage to chase your dreams.
+
+                <br><br>
+
+                Thank you for being my annoying,
+                crazy, funny and cute sister.
+
+                <br><br>
+
+                <b>
+                No matter how much we fight,
+                I'll always be there for you.
+                ❤️
+                </b>
+
+                <br><br>
+
+                Stay happy, Panda. 🐼❤️
+
+            </div>
+
+
+            <div class="signature">
+
+                <small>
+                    With lots of love, teasing & brotherly support...
+                </small>
+
+                <h3>
+                    Your Handsome, Cute & Supportive Brother
+                    <br>
+                    😎❤️ ARYAN RAI
+                </h3>
+
+            </div>
+
+            <button onclick="finalSurprise()">
+                One Last Secret 🤫
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <div class="footer">
+        Made with ❤️, approximately 73% effort and 27% brotherly mischief. 😂
+        <br><br>
+        © ARYAN RAI — Raksha Bandhan Special
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   FAKE TERMINAL
+===================================================== */
+
+const logs = [
+
+    ["Initializing AYUSHA.exe...", "green"],
+    ["Connecting to sister's device...", "blue"],
+    ["Device found: AYUSHA BASNET", "yellow"],
+    ["Scanning personality...", "green"],
+    ["Scanning attitude...", "green"],
+    ["Scanning cuteness...", "green"],
+    ["Scanning annoying level...", "green"],
+    ["WARNING: ANNOYING LEVEL EXTREMELY HIGH!", "red"],
+    ["Searching for suspicious files...", "yellow"],
+    ["Found: Moti_Behan.exe", "red"],
+    ["Found: Bhaisi_Mode.exe", "red"],
+    ["Found: Dholl_2000.exe", "red"],
+    ["Found: Cute_Panda.exe", "pink"],
+    ["Calculating sister statistics...", "green"],
+    ["Cuteness: 97%", "pink"],
+    ["Drama: 99.9%", "yellow"],
+    ["Annoying: 1000%", "red"],
+    ["Brother's patience: 0.01%", "red"],
+    ["Attempting system takeover...", "yellow"],
+    ["████████████████████ 100%", "blue"],
+    ["ACCESS GRANTED.", "red"],
+    ["Wait...", "yellow"],
+    ["This isn't a real hack. 😂", "green"],
+    ["Launching Raksha Bandhan surprise...", "pink"],
+    ["Preparing emotional damage...", "yellow"],
+    ["Loading love.exe...", "pink"],
+    ["████████████████████ 100%", "blue"],
+    ["SURPRISE READY ❤️", "green"]
+
+];
+
+let logIndex = 0;
+
+const output = document.getElementById("terminalOutput");
+
+function showNextLog(){
+
+    if(logIndex >= logs.length){
+
+        setTimeout(() => {
+
+            document.getElementById("terminalScreen").style.display="none";
+
+            document.getElementById("main").style.display="block";
+
+            startParticles();
+
+        },1500);
+
+        return;
+    }
+
+    const line = document.createElement("div");
+
+    line.className = logs[logIndex][1];
+
+    line.textContent = "> " + logs[logIndex][0];
+
+    output.appendChild(line);
+
+    logIndex++;
+
+    setTimeout(showNextLog,550);
+}
+
+showNextLog();
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+function startParticles(){
+
+    setInterval(()=>{
+
+        const particle=document.createElement("div");
+
+        particle.className="particle";
+
+        const items=["❤️","💖","💕","🌸","✨","🎀","🪢","⭐"];
+
+        particle.textContent =
+            items[Math.floor(Math.random()*items.length)];
+
+        particle.style.left=Math.random()*100+"%";
+
+        particle.style.fontSize =
+            (15+Math.random()*25)+"px";
+
+        particle.style.animationDuration =
+            (5+Math.random()*6)+"s";
+
+        document.body.appendChild(particle);
+
+        setTimeout(()=>{
+            particle.remove();
+        },12000);
+
+    },350);
+
+}
+
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+function scrollToSection(id){
+
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   FINAL SECRET
+===================================================== */
+
+function finalSurprise(){
+
+    const messages=[
+
+        "🤫 SECRET FOUND!\n\nAyusha.exe cannot be deleted.\n\nReason: Sister permanently installed in Aryan's life. ❤️",
+
+        "😂 SYSTEM ERROR!\n\nYour brother's patience has crashed.\n\nBut his love for his sister is still running perfectly. ❤️",
+
+        "🐼 PANDA ALERT!\n\nNo matter how annoying you become...\n\nYou're still one of my favorite people. ❤️",
+
+        "🪢 RAKHI PROTOCOL COMPLETE!\n\nBrother-sister connection: PERMANENT ❤️\n\nHappy Raksha Bandhan, Ayusha! 🌸"
+
+    ];
+
+    const random =
+        messages[Math.floor(Math.random()*messages.length)];
+
+    alert(random);
+
+}
+
+</script>
+
+</body>
+</html>
